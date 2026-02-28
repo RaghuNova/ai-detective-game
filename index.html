@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShadowTrace – AI Detective Mystery</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles/landing.css" />
+    <link rel="stylesheet" href="/styles/game.css" />
+  </head>
+  <body>
+    <!-- CURSOR GLOW -->
+    <div id="cursor-glow"></div>
+
+    <!-- ===================== LANDING PAGE ===================== -->
+    <div id="landing-page">
+      <canvas id="particle-canvas"></canvas>
+
+      <!-- Atmosphere layers -->
+      <div class="atmos-vignette"></div>
+      <div class="atmos-grain"></div>
+      <div class="atmos-radial"></div>
+
+      <!-- Geometric noir shapes -->
+      <div class="geo-line geo-line--1"></div>
+      <div class="geo-line geo-line--2"></div>
+      <div class="geo-circle geo-circle--1"></div>
+      <div class="geo-circle geo-circle--2"></div>
+      <div class="geo-crosshair">
+        <span></span><span></span><span></span><span></span>
+        <div class="geo-crosshair-ring"></div>
+      </div>
+
+      <!-- Main content — centered hero -->
+      <div class="landing-hero">
+        <div class="eyebrow">
+          <span class="eyebrow-line"></span>
+          <span class="eyebrow-text">Detective AI</span>
+          <span class="eyebrow-line"></span>
+        </div>
+
+        <h1 class="hero-title" aria-label="ShadowTrace" data-parallax="0.015">
+          <span class="hero-title__line hero-title__line--1">
+            <span class="hero-title__word hero-title__word--shadow">Shadow</span><span class="hero-title__word hero-title__word--trace">Trace</span>
+          </span>
+        </h1>
+
+        <p class="tagline" data-parallax="0.01">Every suspect has a story. One of them is lying.</p>
+
+        <div class="cta-row" data-parallax="0.008">
+          <button id="start-btn" class="cta-btn">
+            <span class="cta-btn__text">Begin Investigation</span>
+            <span class="cta-btn__arrow">&rarr;</span>
+          </button>
+
+          <div class="inline-stats">
+            <span class="inline-stat">5 Suspects</span>
+            <span class="inline-stat-sep"></span>
+            <span class="inline-stat">1 Killer</span>
+            <span class="inline-stat-sep"></span>
+            <span class="inline-stat">∞ Possibilities</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom: Scroll hint -->
+      <div class="scroll-hint">
+        <span class="scroll-hint__line"></span>
+      </div>
+
+    </div>
+
+    <!-- ===================== GAME PAGE ===================== -->
+    <div id="game-page" class="hidden">
+      <header class="game-header">
+        <div class="header-left">
+          <button id="back-btn" class="header-btn">← Back</button>
+          <span class="logo-sm"><span class="title-shadow">Shadow</span><span class="title-trace">Trace</span></span>
+        </div>
+        <div class="header-center">
+          <span class="case-badge">CASE #<span id="case-number">4827</span></span>
+        </div>
+        <div class="header-right">
+          <button id="new-game-btn" class="header-btn">New Case</button>
+          <button id="accuse-btn" class="header-btn accent-btn">Make Accusation</button>
+        </div>
+      </header>
+
+      <div class="game-layout">
+        <!-- LEFT: Suspects -->
+        <aside class="panel suspects-panel">
+          <h2 class="panel-title"><span class="icon">👤</span> Suspects</h2>
+          <div id="suspect-list" class="suspect-list"></div>
+        </aside>
+
+        <!-- CENTER: Chat -->
+        <main class="panel chat-panel">
+          <div class="chat-header">
+            <div class="chat-suspect-info">
+              <div class="chat-avatar" id="chat-avatar">?</div>
+              <div>
+                <div id="chat-suspect-name" class="chat-name">Select a suspect</div>
+                <div id="chat-suspect-role" class="chat-role">Choose someone to interrogate</div>
+              </div>
+            </div>
+            <div id="api-status" class="api-status"></div>
+          </div>
+          <div id="chat-messages" class="chat-messages">
+            <div class="chat-welcome">
+              <div class="welcome-icon">🔍</div>
+              <h3>Begin Your Investigation</h3>
+              <p>Select a suspect from the left panel to start interrogating them.</p>
+            </div>
+          </div>
+          <div class="chat-input-area">
+            <input type="text" id="chat-input" class="chat-input" placeholder="Type your question..." disabled />
+            <button id="send-btn" class="send-btn" disabled>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+            </button>
+          </div>
+        </main>
+
+        <!-- RIGHT: Case File -->
+        <aside class="panel case-panel">
+          <h2 class="panel-title"><span class="icon">📁</span> Case File</h2>
+          <div class="case-content">
+            <div class="case-section">
+              <h3 class="case-section-title">📍 Crime Scene</h3>
+              <p id="crime-scene" class="case-text">Loading...</p>
+            </div>
+            <div class="case-section">
+              <h3 class="case-section-title">⏰ Time of Death</h3>
+              <p id="time-of-death" class="case-text">Loading...</p>
+            </div>
+            <div class="case-section">
+              <h3 class="case-section-title">🔪 Murder Weapon</h3>
+              <p id="murder-weapon" class="case-text">Loading...</p>
+            </div>
+            <div class="case-section">
+              <h3 class="case-section-title">📝 Notes</h3>
+              <div id="detective-notes" class="case-text notes-area">Begin your investigation by questioning suspects. Look for contradictions and nervous behavior.</div>
+            </div>
+            <div class="case-section">
+              <h3 class="case-section-title">❓ Questions Asked</h3>
+              <div id="question-count" class="question-tracker">0 questions asked</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ACCUSATION MODAL -->
+    <div id="accusation-modal" class="modal hidden">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content">
+        <h2 class="modal-title">⚖️ Make Your Accusation</h2>
+        <p class="modal-subtitle">Choose wisely, Detective. Who is the killer?</p>
+        <div id="accusation-suspects" class="accusation-grid"></div>
+        <button id="cancel-accusation" class="modal-cancel-btn">Cancel</button>
+      </div>
+    </div>
+
+    <!-- RESULT MODAL -->
+    <div id="result-modal" class="modal hidden">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content result-content">
+        <div id="result-icon" class="result-icon"></div>
+        <h2 id="result-title" class="result-title"></h2>
+        <p id="result-message" class="result-message"></p>
+        <p id="result-killer" class="result-killer"></p>
+        <button id="play-again-btn" class="glow-btn">Play Again</button>
+      </div>
+    </div>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <script type="module" src="/scripts/landing.js"></script>
+    <script type="module" src="/scripts/game.js"></script>
+  </body>
+</html>

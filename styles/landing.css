@@ -1,0 +1,564 @@
+/* ============================================
+   ShadowTrace – Landing Page Styles
+   Cinematic noir detective — editorial layout
+   ============================================ */
+
+/* --- Reset (scoped to landing) --- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0a0a0a;
+  --primary: #00ffd5;
+  --secondary: #1a1a1a;
+  --accent: #ff3c6f;
+  --text: #ffffff;
+  --text-dim: #8892a4;
+  --text-muted: #4a5060;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.hidden { display: none !important; }
+
+/* ==================================================
+   CURSOR GLOW — refined, subtle
+   ================================================== */
+#cursor-glow {
+  position: fixed;
+  width: 550px;
+  height: 550px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 255, 213, 0.07) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.4s ease;
+  will-change: left, top;
+}
+
+/* ==================================================
+   LANDING PAGE — full viewport
+   ================================================== */
+#landing-page {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+/* Particle Canvas — behind everything */
+#particle-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* ==================================================
+   ATMOSPHERE LAYERS
+   ================================================== */
+
+/* Vignette — softer dark edges so stars show through */
+.atmos-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(
+    ellipse 80% 80% at 50% 50%,
+    transparent 0%,
+    rgba(10, 10, 10, 0.2) 60%,
+    rgba(10, 10, 10, 0.55) 100%
+  );
+  pointer-events: none;
+}
+
+/* Film grain overlay via CSS */
+.atmos-grain {
+  position: absolute;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  z-index: 3;
+  opacity: 0.028;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  animation: grainShift 0.5s steps(4) infinite;
+}
+
+@keyframes grainShift {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-2%, -3%); }
+  50%  { transform: translate(1%, 2%); }
+  75%  { transform: translate(-1%, 1%); }
+  100% { transform: translate(2%, -2%); }
+}
+
+/* Subtle radial light source — top-right area */
+.atmos-radial {
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 70vw;
+  height: 70vw;
+  z-index: 2;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(0, 255, 213, 0.02) 0%,
+    rgba(0, 255, 213, 0.008) 40%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* ==================================================
+   GEOMETRIC NOIR SHAPES
+   ================================================== */
+
+/* Thin diagonal lines */
+.geo-line {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.03), transparent);
+}
+
+.geo-line--1 {
+  width: 1px;
+  height: 60vh;
+  top: 5%;
+  left: 48%;
+  transform: rotate(15deg);
+  opacity: 0;
+  animation: geoFadeIn 2s 0.8s ease forwards;
+}
+
+.geo-line--2 {
+  width: 1px;
+  height: 40vh;
+  bottom: 10%;
+  right: 25%;
+  transform: rotate(-20deg);
+  opacity: 0;
+  animation: geoFadeIn 2s 1.2s ease forwards;
+}
+
+/* Thin circles */
+.geo-circle {
+  position: absolute;
+  z-index: 4;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+  pointer-events: none;
+}
+
+.geo-circle--1 {
+  width: 300px;
+  height: 300px;
+  top: 10%;
+  right: 15%;
+  opacity: 0;
+  animation: geoFadeIn 2.5s 1s ease forwards;
+}
+
+.geo-circle--2 {
+  width: 180px;
+  height: 180px;
+  bottom: 20%;
+  left: 40%;
+  opacity: 0;
+  animation: geoFadeIn 2.5s 1.4s ease forwards;
+}
+
+/* Crosshair — focal point */
+.geo-crosshair {
+  position: absolute;
+  top: 50%;
+  right: 22%;
+  width: 40px;
+  height: 40px;
+  z-index: 5;
+  transform: translate(50%, -50%);
+  opacity: 0;
+  animation: geoFadeIn 3s 1.8s ease forwards;
+  pointer-events: none;
+}
+
+.geo-crosshair span {
+  position: absolute;
+  background: rgba(0, 255, 213, 0.12);
+}
+
+.geo-crosshair span:nth-child(1) { width: 1px; height: 12px; top: 0; left: 50%; transform: translateX(-50%); }
+.geo-crosshair span:nth-child(2) { width: 1px; height: 12px; bottom: 0; left: 50%; transform: translateX(-50%); }
+.geo-crosshair span:nth-child(3) { height: 1px; width: 12px; left: 0; top: 50%; transform: translateY(-50%); }
+.geo-crosshair span:nth-child(4) { height: 1px; width: 12px; right: 0; top: 50%; transform: translateY(-50%); }
+
+.geo-crosshair-ring {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 255, 213, 0.08);
+}
+
+@keyframes geoFadeIn {
+  to { opacity: 1; }
+}
+
+/* ==================================================
+   LANDING HERO — centered layout
+   ================================================== */
+.landing-hero {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 100vh;
+}
+
+/* ==================================================
+   EYEBROW — centered with lines on both sides
+   ================================================== */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: revealUp 0.9s 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.eyebrow-line {
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--text-dim);
+}
+
+.eyebrow-text {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+/* Title */
+.hero-title {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.hero-title__line {
+  display: block;
+  overflow: hidden;
+  text-align: center;
+}
+
+.hero-title__word {
+  display: inline-block;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  opacity: 0;
+  transform: translateY(100%);
+  animation: titleReveal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-title__word--shadow {
+  font-size: clamp(4rem, 8vw, 7.5rem);
+  color: var(--text);
+  animation-delay: 0.4s;
+}
+
+.hero-title__word--trace {
+  font-size: clamp(4rem, 8vw, 7.5rem);
+  color: var(--primary);
+  opacity: 0;
+  animation-delay: 0.55s;
+  /* Subtle, NON-pulsing glow — just enough to make it pop */
+  text-shadow: 0 0 40px rgba(0, 255, 213, 0.15);
+}
+
+@keyframes titleReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tagline */
+.tagline {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--text-dim);
+  margin-bottom: 3rem;
+  max-width: 460px;
+  text-align: center;
+  opacity: 0;
+  animation: revealUp 0.9s 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Used by game page transition */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================================================
+   CTA ROW — button + inline stats
+   ================================================== */
+.cta-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+  opacity: 0;
+  animation: revealUp 0.9s 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Button — minimal, confident */
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 2rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 0;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  width: fit-content;
+}
+
+.cta-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--text);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 0;
+}
+
+.cta-btn:hover::before {
+  transform: scaleX(1);
+}
+
+.cta-btn:hover {
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+.cta-btn:hover .cta-btn__arrow {
+  transform: translateX(4px);
+  color: var(--bg);
+}
+
+.cta-btn:active {
+  transform: scale(0.98);
+}
+
+.cta-btn__text,
+.cta-btn__arrow {
+  position: relative;
+  z-index: 1;
+}
+
+.cta-btn__arrow {
+  font-size: 1.1rem;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s ease;
+  color: var(--text-dim);
+}
+
+/* Inline stats — minimal */
+.inline-stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.inline-stat {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.inline-stat-sep {
+  display: block;
+  width: 16px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ==================================================
+   SCROLL HINT — bottom center
+   ================================================== */
+.scroll-hint {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  opacity: 0;
+  animation: revealUp 0.9s 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.scroll-hint__line {
+  display: block;
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.12), transparent);
+  animation: scrollPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; transform: scaleY(1); }
+  50%      { opacity: 1;   transform: scaleY(1.3); transform-origin: top; }
+}
+
+/* ==================================================
+   GLOW BUTTON — retained for result modal (Play Again)
+   ================================================== */
+.glow-btn {
+  position: relative;
+  display: inline-block;
+  padding: 0.9rem 2.4rem;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--bg);
+  background: var(--primary);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glow-btn:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 20px rgba(0, 255, 213, 0.25);
+}
+
+.glow-btn:active {
+  transform: scale(0.98);
+}
+
+/* Shared logo text colors (used in game header too) */
+.title-shadow { color: var(--text); }
+.title-trace  { color: var(--primary); }
+
+/* ==================================================
+   LANDING PAGE FADE OUT — keep existing logic
+   ================================================== */
+#landing-page.fade-out {
+  animation: landingFadeOut 0.8s ease-in forwards;
+}
+
+@keyframes landingFadeOut {
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+    filter: blur(8px);
+  }
+}
+
+/* ==================================================
+   RESPONSIVE
+   ================================================== */
+@media (max-width: 768px) {
+  .landing-hero {
+    padding: 0 1.5rem;
+  }
+
+  .hero-title__word--shadow,
+  .hero-title__word--trace {
+    font-size: clamp(2.8rem, 13vw, 5rem);
+  }
+
+  .tagline {
+    font-size: 0.95rem;
+  }
+
+  .cta-btn {
+    padding: 0.8rem 1.6rem;
+    font-size: 0.75rem;
+  }
+
+  .inline-stats {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .inline-stat-sep {
+    display: none;
+  }
+
+  .geo-line,
+  .geo-circle,
+  .geo-crosshair {
+    display: none;
+  }
+}
